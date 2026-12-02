@@ -5,10 +5,10 @@
 //! These tests CREATE files, which is why they live here and not inside
 //! `discovery.rs` — that module is swept by the RD-2 read-only gate.
 
-use std::fs;
+use std::fs::{self, File, FileTimes};
 use std::path::Path;
+use std::time::{Duration, SystemTime};
 
-use filetime::{set_file_mtime, FileTime};
 use smugglers_ledger_lib::discovery::discover_roots;
 
 fn touch(path: &Path) {
@@ -16,9 +16,14 @@ fn touch(path: &Path) {
     fs::write(path, b"synthetic").unwrap();
 }
 
-fn age(path: &Path, secs_ago: i64) {
-    let now = FileTime::now().unix_seconds();
-    set_file_mtime(path, FileTime::from_unix_time(now - secs_ago, 0)).unwrap();
+fn age(path: &Path, secs_ago: u64) {
+    let mtime = SystemTime::now() - Duration::from_secs(secs_ago);
+    File::options()
+        .write(true)
+        .open(path)
+        .unwrap()
+        .set_times(FileTimes::new().set_modified(mtime))
+        .unwrap();
 }
 
 /// Site 1: the Steam Cloud shape — `userdata/*/219990/remote/save/` with the
