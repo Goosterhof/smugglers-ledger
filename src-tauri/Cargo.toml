@@ -47,7 +47,6 @@ winreg = "0.56"
 # Fixture-tree scaffolding for the discovery/ledger/watch integration tests —
 # tests build trees and set mtimes; the shipped modules never write (RD-2).
 tempfile = "3"
-filetime = "0.2"
 # The codex-cache tests forge a minimal valid .arz/.arc pair, which needs the
 # compression direction the app itself never uses.
 lz4_flex = { version = "0.14", default-features = false, features = ["safe-encode", "safe-decode", "alloc"] }
