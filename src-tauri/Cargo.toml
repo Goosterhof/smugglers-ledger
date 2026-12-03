@@ -32,7 +32,7 @@ lz4_flex = { version = "0.14", default-features = false, features = ["safe-decod
 # Cache key: the install's database file identity. SHA-256 of size+mtime+head bytes.
 sha2 = "0.11"
 # The watch: save-file change events, debounced in watch.rs.
-notify = "8"
+notify = "9"
 # Documents/ and app-data paths for discovery and the codex cache.
 dirs = "7"
 image = { version = "0.25", default-features = false, features = ["png"] }
