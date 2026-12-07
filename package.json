@@ -30,7 +30,7 @@
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2",
-    "@unocss/preset-attributify": "^66.10.2",
+    "@unocss/preset-attributify": "^66.13.1",
     "@unocss/preset-icons": "^66.13.0",
     "@vitejs/plugin-vue": "^6.0.11",
     "@vue/test-utils": "^2.6.0",
